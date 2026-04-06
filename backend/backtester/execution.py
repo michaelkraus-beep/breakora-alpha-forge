@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 @dataclass
@@ -6,35 +7,48 @@ class ExecutionConfig:
     taker_fee: float = 0.001       # 0.1% for spot
     maker_fee_perp: float = 0.0002 # 0.02% for USDT-M
     taker_fee_perp: float = 0.0004 # 0.04% for USDT-M
-    slippage_base_bps: float = 1.0 # Base slippage in basis points
+    slippage_base_bps: float = 1.0 # Base spread slippage in basis points
     liquidity_threshold: float = 0.05  # 5% of bar volume max
     market_type: str = 'spot'      # 'spot' or 'perp'
+    permanent_impact_coeff: float = 0.1  # π — permanent impact coefficient (~0.1 for crypto)
 
 def calculate_dynamic_slippage(
     order_size_usd: float,
     bar_volume_usd: float,
     atr: float,
     current_price: float,
-    base_slippage_bps: float = 1.0
+    base_slippage_bps: float = 1.0,
+    pi: float = 0.1
 ) -> float:
     """
+    Square Root Impact Law (Almgren/Bouchaud institutional standard).
+    
+    Total slippage = base_spread + market_impact
+    Where market_impact = σ * π * √(Q/V)
+    
+    - σ (sigma): daily volatility proxy = ATR / price
+    - π (pi): permanent impact coefficient (default 0.1 for crypto)
+    - Q: order size in USD
+    - V: bar volume in USD (quote volume)
+    
     Returns slippage as a fraction of price (e.g., 0.001 = 0.1%).
-    Formula: base_bps * (1 + order_size/bar_volume) * (1 + atr/price)
     """
-    if bar_volume_usd <= 0:
-        return base_slippage_bps / 10000.0  # Fallback if volume is 0
-        
-    vol_ratio = order_size_usd / bar_volume_usd
-    
-    if current_price <= 0:
-        atr_ratio = 0
-    else:
-        atr_ratio = atr / current_price
-        
-    slippage_bps = base_slippage_bps * (1 + vol_ratio) * (1 + atr_ratio)
-    
-    # Convert basis points to fraction (1 bps = 0.0001)
-    return slippage_bps / 10000.0
+    # Base spread component (always present — bid/ask crossing cost)
+    base_spread = base_slippage_bps / 10000.0
+
+    if bar_volume_usd <= 0 or current_price <= 0:
+        return base_spread  # Fallback: spread only, no impact calc possible
+
+    # Volatility proxy: ATR as fraction of price
+    sigma = atr / current_price
+
+    # Volume ratio (order footprint relative to market)
+    q_over_v = order_size_usd / bar_volume_usd
+
+    # Square Root Impact Law: Impact = σ * π * √(Q/V)
+    market_impact = sigma * pi * math.sqrt(q_over_v)
+
+    return base_spread + market_impact
 
 def check_liquidity(order_size_usd: float, bar_volume_usd: float, threshold: float = 0.05) -> tuple[bool, str]:
     """Returns (is_valid, reason). Rejects if order_size > threshold * bar_volume."""

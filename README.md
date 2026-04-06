@@ -2,75 +2,91 @@
   <img width="800" alt="Breakora Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
   
   # Breakora 📈
-  **Advanced Algorithmic Trading Station & Analytics Platform**
+  **The Autonomous Alpha Hub & Strategy Discovery Engine**
 </div>
 
-## 🚀 Project Overview
+## 🐝 The Beehive Architecture
+Breakora is a high-performance, institutional-grade trading terminal built on the **Beehive Design System**. It features a unified hexagonal aesthetic with cyan/purple glow aesthetics, powered by a dynamic window-management system (`flexlayout-react`).
 
-Breakora is a comprehensive, web-based trading terminal designed for complex market analysis and automated trading. It processes real-time data, calculates proprietary footprint metrics, and offers a highly interactive, customizable workspace that bridges the gap between deep market analytics and future AI-driven strategy execution.
+## 🚀 Vision: Rule-First Discovery
+Unlike traditional backtesters, Breakora is an **Autonomous Strategy Forge**. It uses Genetic Programming (GP) to discover high-alpha trading logic by evolving mathematical candidate "Genomes" against real-world market friction.
 
-### ✨ Core Features
-* **Interactive Dashboard:** Tabbed charting (candlestick & footprint), custom indicators, and flexible window management (tape reading).
-* **Live Market Scanner:** Real-time filtering of asset activity based on custom criteria. One-click opening of scanned assets into the main dashboard.
-* **Robust Data Pipeline:** Real-time WebSocket aggregation from Binance (expandable to other exchanges) with asynchronous database storage.
-* **AI & Automation Ready:** Foundation built for future backtesting, algorithmic execution, and machine learning strategy development.
+---
+
+## ✨ Core Modules
+
+### 1. Alpha Forge (Discovery Engine)
+- **Alpha Forge Evolution Engine**: Autonomous strategy discovery using Genetic Programming (DEAP). Evolve candidates on the fly with real-world physics (fees/slippage) and automatic In-Sample/Out-of-Sample validation.
+- **Rule-Based Unification**: Set high-level evolution directives (Market, Execution, Sizing) and let the engine find the optimal mathematical "DNA" to survive those rules.
+- **Beehive Dashboard**: Stunning hexagonal UI with real-time evolution telemetry, leaderboard reporting, and a deep genome inspector.
+
+### 2. Quantitative Backtester (Realistic Physics)
+A bar-by-bar simulation environment that mirrors real-world execution.
+*   **Unified Execution Model**: Accurate modeling of Maker/Taker fees, dynamic slippage, and liquidity thresholds.
+*   **Walk-Forward Analysis**: Optuna-driven sequential validation to eliminate curve-fitting and ensure institutional-grade edge.
+*   **Self-Healing Data Layer**: Automated on-the-fly aggregation of 1m candle data into any requested higher timeframe.
+
+### 3. Market Honeygrid (Scanner)
+A futuristic real-time discovery grid visualizing hundreds of assets simultaneously.
+*   **Composite Scoring**: RVOL, Momentum, and Order Flow metrics mapped to hex-tile glow intensities.
+*   **Hover-Preview**: Instant 60m candlestick previews with built-in rate-limit protection.
+
+### 4. Advanced Charting & Order Flow
+Blending traditional OHLC data with deep volumetric footprint metrics.
+*   **Footprint & Delta**: Real-time buy/sell delta tracking at every price level.
+*   **ML Integration**: TensorFlow.js-driven Support/Resistance detection and Imbalance identification.
+*   **Volume Profile**: Visible Range Volume Profile (VRVP) with customizable resolution.
 
 ---
 
 ## 🏗️ Tech Stack
 
-**Frontend (Client)**
-* React 19 & Vite
-* TypeScript
-* Tailwind CSS v4
-* FlexLayout-React (for dynamic workspace management)
-* TensorFlow.js & Google GenAI (ML foundations)
+**Backend (The Engine)**
+*   **FastAPI**: High-performance asynchronous API gateway.
+*   **PostgreSQL**: Via `asyncpg` & SQLAlchemy 2.0 (Wiki, Genomes, Trade Logs).
+*   **DEAP**: High-speed Genetic Programming core.
+*   **Pandas & NumPy**: Optimized vectorized financial math.
+*   **APScheduler**: Autonomous evolution scheduling.
 
-**Backend (Server)**
-* Python 3.x
-* FastAPI & Uvicorn (High-performance Async API)
-* PostgreSQL (via `asyncpg` & SQLAlchemy 2.0)
-* WebSockets & Pandas (Data processing & Technical Analysis)
+**Frontend (The Hive)**
+*   **React 19 & Vite**: Modern reactive UI foundation.
+*   **Tailwind CSS v4**: Specialized **Beehive** hex-utility system.
+*   **FlexLayout-React**: Professional workspace draggability and layout persistence.
+*   **Lucide-React**: Streamlined iconography.
 
 ---
 
 ## 💻 Local Development Setup
 
-To run Breakora locally, you need to start both the Python backend and the React frontend.
+### 1. Prerequisites
+*   **Node.js** (v18+)
+*   **Python** (3.10+)
+*   **PostgreSQL** (Active database)
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) (v18+)
-* [Python](https://www.python.org/) (3.10+)
-* PostgreSQL Database
-
-### 1. Backend Setup (FastAPI)
-Open a terminal and navigate to the backend folder:
+### 2. Backend Setup
 ```bash
 cd backend
-
-# Create and activate a virtual environment
 python -m venv venv
-source venv/Scripts/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
+source venv/Scripts/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Start the FastAPI server
 uvicorn main:app --reload
-2. Frontend Setup (React/Vite)
-Open a second terminal in the project root directory:
+```
 
-Bash
-# Install Node dependencies
+### 3. Frontend Setup
+```bash
 npm install
-
-# Start the Vite development server
 npm run dev
-3. Environment Variables
-Ensure you have set up your database connection and API keys.
+```
 
-Database URL: postgresql+asyncpg://postgres:breakora@localhost:5432/postgres
+### 4. Wiki Synchronization
+To ensure the in-app contextual help is up-to-date, run:
+```bash
+python backend/sync_user_manual.py
+```
 
-Set your GEMINI_API_KEY in .env.local if utilizing AI Studio features.
+---
 
-Disclaimer: This software is for educational and analytical purposes. Trading cryptocurrencies carries a high level of risk.
+## 📖 Hive-Tech Wiki
+Breakora features a specialized help system. Use the **(?)** buttons throughout the app to jump directly to domain-specific documentation deep-linked into the Wiki database.
+
+*Disclaimer: This software is for educational and analytical purposes. Trading cryptocurrencies carries a high level of risk.*

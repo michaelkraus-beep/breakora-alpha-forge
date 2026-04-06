@@ -10,7 +10,8 @@
       "Bash(playwright --version)",
       "Bash(npm install:*)",
       "Bash(npm config:*)",
-      "Bash(npm uninstall:*)"
+      "Bash(npm uninstall:*)",
+      "Bash(where nlm:*)"
     ]
   }
 }

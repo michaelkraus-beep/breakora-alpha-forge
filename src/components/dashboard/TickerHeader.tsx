@@ -28,17 +28,17 @@ export function TickerHeader({ ticker, latency, activeSymbol, onSymbolChange, ma
   };
 
   return (
-    <div className="flex items-center justify-between px-4 py-1.5 bg-zinc-950 border-b border-zinc-800 shrink-0 h-10 relative z-40">
+    <div className="flex items-center justify-between px-4 py-1.5 bg-zinc-950 border-b border-zinc-800 shrink-0 h-10 relative z-40 honeycomb-bg">
       <div className="flex items-center gap-4 min-w-0">
         <div className="flex flex-row items-center gap-3 shrink-0">
-          <div className="flex items-center gap-2 px-2 py-1 bg-zinc-900/30 rounded border border-zinc-800/50">
+          <div className="flex items-center gap-2 px-3 py-1" style={{ clipPath: 'polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)', background: 'rgba(24, 24, 27, 0.5)' }}>
             <span className="text-xs font-bold text-zinc-400 font-display tracking-wider">BINANCE</span>
           </div>
 
           <div className="flex items-center gap-1.5 pl-1 border-l border-zinc-800">
             <div className="relative flex h-1.5 w-1.5 shrink-0 ml-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full bg-cyan-400 opacity-75" style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}></span>
+                <span className="relative inline-flex h-1.5 w-1.5 bg-cyan-500" style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}></span>
             </div>
             <div className="flex items-center gap-1 whitespace-nowrap">
                 <span className="text-[8px] font-mono text-zinc-600 w-[32px] inline-block text-right tabular-nums">{latency}ms</span>

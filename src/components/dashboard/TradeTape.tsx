@@ -8,8 +8,8 @@ interface TradeTapeProps {
 
 export function TradeTape({ trades }: TradeTapeProps) {
   return (
-    <div className="flex flex-col h-full bg-zinc-950 border-l border-zinc-800 w-80">
-      <div className="px-3 py-1.5 border-b border-zinc-800 bg-zinc-900/50">
+    <div className="flex flex-col h-full bg-zinc-950 border-l border-zinc-800 w-80 honeycomb-bg">
+      <div className="px-3 py-1.5 border-b border-zinc-800/50" style={{ background: 'rgba(24, 24, 27, 0.5)' }}>
         <h3 className="text-[10px] font-bold text-zinc-400 font-mono tracking-wider">RECENT TRADES</h3>
       </div>
       <div className="flex-1 overflow-y-auto font-mono text-[10px]">

@@ -151,7 +151,7 @@ class MarketEngine:
                 Candle.time == c['time']
             )
             result = await session.execute(stmt)
-            existing = result.scalar_one_or_none()
+            existing = result.scalars().first()
 
             if existing:
                 existing.high = c['high']

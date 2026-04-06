@@ -780,11 +780,11 @@ export const DashboardLayout = React.memo(function DashboardLayout({
         .flexlayout__tabset { background: rgba(9, 9, 11, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 4px; }
         .flexlayout__tabset_header { background: rgba(24, 24, 27, 0.8) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; height: 32px !important; }
         .flexlayout__tab { background-color: transparent; overflow: hidden; }
-        .flexlayout__tab_button { background: transparent !important; color: #71717a !important; font-family: 'Orbitron', sans-serif !important; font-size: 9px !important; letter-spacing: 0.1em !important; padding: 0px 16px !important; border-right: 1px solid rgba(255, 255, 255, 0.05) !important; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important; display: flex !important; align-items: center !important; }
+        .flexlayout__tab_button { background: transparent !important; color: #71717a !important; font-family: 'Orbitron', sans-serif !important; font-size: 9px !important; letter-spacing: 0.12em !important; padding: 0px 18px !important; border-right: 1px solid rgba(255, 255, 255, 0.05) !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; display: flex !important; align-items: center !important; clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%); }
         .flexlayout__tab_button:not(.flexlayout__tab_button_rename) { text-transform: uppercase !important; }
         .flexlayout__tab_button_rename { text-transform: none !important; display: inline-block !important; background: #18181b !important; color: #fff !important; outline: 1px solid #22d3ee !important; padding: 0 4px !important; margin: 0 !important; cursor: text !important; pointer-events: auto !important; }
         .flexlayout__tab_button_rename input { background: transparent !important; color: #fff !important; border: none !important; outline: none !important; width: 100% !important; font-family: inherit !important; font-size: inherit !important; }
-        .flexlayout__tab_button:hover { color: #22d3ee !important; background: rgba(34, 211, 238, 0.05) !important; }
+        .flexlayout__tab_button:hover { color: #22d3ee !important; background: rgba(34, 211, 238, 0.06) !important; }
         .flexlayout__tab_button--selected { background: rgba(34, 211, 238, 0.1) !important; color: #22d3ee !important; border-bottom: 2px solid #22d3ee !important; font-weight: bold !important; text-shadow: 0 0 10px rgba(34, 211, 238, 0.5) !important; }
         .flexlayout__splitter { background-color: #09090b !important; width: 1px !important; }
         .flexlayout__splitter:hover { background-color: #22d3ee55 !important; }

@@ -45,6 +45,42 @@ def _store_ohlcv_sync(symbol: str, timeframe: str, df: pd.DataFrame) -> None:
 async def store_ohlcv(symbol: str, timeframe: str, df: pd.DataFrame) -> None:
     await asyncio.to_thread(_store_ohlcv_sync, symbol, timeframe, df)
 
+def aggregate_dataframe(df: pd.DataFrame, timeframe: str) -> pd.DataFrame:
+    """Aggregates 1m OHLCV DataFrame into the requested timeframe."""
+    if df.empty or timeframe == '1m': 
+        return df
+    
+    # Standardize timeframe for pandas (e.g. '1h' -> '1H')
+    tf = timeframe.lower()
+    if tf.endswith('m'): resample_tf = tf.replace('m', 'min')
+    elif tf.endswith('h'): resample_tf = tf
+    elif tf.endswith('d'): resample_tf = tf.upper()
+    elif tf.endswith('w'): resample_tf = tf.upper()
+    else: resample_tf = tf
+
+    # Convert timestamp to index
+    df = df.copy()
+    df['dt'] = pd.to_datetime(df['timestamp'], unit='ms', utc=True)
+    df = df.set_index('dt')
+    
+    agg_dict = {
+        'open': 'first',
+        'high': 'max',
+        'low': 'min',
+        'close': 'last',
+        'volume': 'sum'
+    }
+    if 'quote_volume' in df.columns: agg_dict['quote_volume'] = 'sum'
+    if 'trades_count' in df.columns: agg_dict['trades_count'] = 'sum'
+    
+    resampled = df.resample(resample_tf).agg(agg_dict).dropna(subset=['open'])
+    
+    # Restore timestamp
+    resampled['timestamp'] = resampled.index.view('int64') // 10**6
+    resampled = resampled.reset_index(drop=True)
+    
+    return resampled
+
 def _load_ohlcv_sync(symbol: str, timeframe: str, start_ms: int, end_ms: int) -> pd.DataFrame:
     start_dt = pd.to_datetime(start_ms, unit='ms', utc=True)
     end_dt = pd.to_datetime(end_ms, unit='ms', utc=True)
@@ -108,6 +144,18 @@ async def load_ohlcv(symbol: str, timeframe: str, start_ms: int, end_ms: int) ->
         except Exception as e:
             print(f"Fallback to DB failed: {e}")
             
+    if df.empty and timeframe != '1m':
+        try:
+            # Recursively load 1m data and aggregate
+            df_1m = await load_ohlcv(symbol, '1m', start_ms, end_ms)
+            if not df_1m.empty:
+                df = aggregate_dataframe(df_1m, timeframe)
+                if not df.empty:
+                    # Cache the aggregated result
+                    await store_ohlcv(symbol, timeframe, df)
+        except Exception as e:
+            print(f"Aggregation from 1m failed: {e}")
+
     return df
 
 def _get_available_range_sync(symbol: str, timeframe: str) -> Optional[tuple[int, int]]:

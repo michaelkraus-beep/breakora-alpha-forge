@@ -1248,9 +1248,13 @@ export function CandlestickChart({
       }
 
       // X-Axis Labels (Timeline)
+      // Compute xOffset here so axis labels can account for it
+      const preXOffset = (effectiveVisibleCount - visibleCandles.length) * slotWidth;
       const xTickCount = 5;
       for (let i = 0; i <= xTickCount; i++) {
-        const x = chartWidth * (i / xTickCount);
+        // Map tick position to candle-space (accounting for xOffset)
+        const candleIdx = Math.min(Math.floor((i / xTickCount) * visibleCandles.length), visibleCandles.length - 1);
+        const x = preXOffset + candleIdx * slotWidth + slotWidth / 2;
 
         // Major Tick
         ctx.strokeStyle = '#3f3f46';
@@ -1262,7 +1266,10 @@ export function CandlestickChart({
 
         // Minor Ticks
         if (i < xTickCount) {
-            const minorStep = (chartWidth / xTickCount) / 5;
+            const nextCandleIdx = Math.min(Math.floor(((i + 1) / xTickCount) * visibleCandles.length), visibleCandles.length - 1);
+            const nextX = preXOffset + nextCandleIdx * slotWidth + slotWidth / 2;
+            const segmentWidth = nextX - x;
+            const minorStep = segmentWidth / 5;
             for (let j = 1; j < 5; j++) {
                 const minorX = x + (minorStep * j);
                 ctx.beginPath();
@@ -1272,12 +1279,12 @@ export function CandlestickChart({
             }
         }
 
-        // Find candle at this X position to get time
-        const candleIdx = Math.floor((i / xTickCount) * visibleCandles.length);
+        // Find candle at this position to get time
         const candle = visibleCandles[candleIdx];
         if (candle) {
             const date = new Date(candle.time);
-            const isNewDay = i > 0 && new Date(visibleCandles[Math.floor(((i-1)/xTickCount)*visibleCandles.length)]?.time).getUTCDate() !== date.getUTCDate();
+            const prevIdx = Math.floor(((Math.max(0, i - 1)) / xTickCount) * visibleCandles.length);
+            const isNewDay = i > 0 && visibleCandles[prevIdx] && new Date(visibleCandles[prevIdx].time).getUTCDate() !== date.getUTCDate();
             
             const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });

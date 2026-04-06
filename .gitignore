@@ -17,3 +17,17 @@ coverage/
 
 # Logs
 *.log
+
+# Data
+backend/backend/data/
+backend/data/
+*.parquet
+
+# Python
+**/__pycache__/
+*.pyc
+
+# Local Agent/Temp
+.agent/
+tmp/
+*.cjs

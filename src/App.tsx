@@ -133,7 +133,7 @@ export default function App() {
   return (
     <div className="flex flex-col h-screen bg-zinc-950 text-white overflow-hidden font-sans selection:bg-cyan-500/30">
       {/* Navigation / Header - Futuristic Glassmorphism */}
-      <div className="h-14 border-b border-white/5 flex items-center px-6 justify-between glass-panel shrink-0 z-50">
+      <div className="h-14 border-b border-white/5 flex items-center px-6 justify-between glass-panel shrink-0 z-50 honeycomb-bg">
         <div className="flex items-center gap-4">
             <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
@@ -144,7 +144,7 @@ export default function App() {
             </div>
         </div>
         
-        <div className="flex items-center gap-3 bg-black/40 p-1 rounded-xl border border-white/5 shadow-2xl backdrop-blur-xl">
+        <div className="flex items-center gap-1 bg-black/40 p-1 border border-white/5 shadow-2xl backdrop-blur-xl" style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%)' }}>
             <NavButton 
                 active={currentView === 'DASHBOARD'} 
                 onClick={() => setCurrentView('DASHBOARD')}
@@ -230,17 +230,21 @@ function NavButton({ active, onClick, icon, label }: { active: boolean, onClick:
         <button 
             onClick={onClick}
             className={cn(
-                "flex items-center gap-2 px-4 py-1.5 rounded-lg text-[10px] font-sci-fi transition-all duration-300 relative group overflow-hidden",
+                "flex items-center gap-2 px-5 py-1.5 text-[10px] font-sci-fi transition-all duration-300 relative group hex-nav-clip",
                 active 
                     ? "text-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.1)]" 
                     : "text-zinc-500 hover:text-zinc-200"
             )}
+            style={{
+                background: active ? 'rgba(34, 211, 238, 0.1)' : 'transparent',
+            }}
         >
             {active && (
-                <div className="absolute inset-0 bg-cyan-400/10 border border-cyan-400/20 rounded-lg" />
+                <div className="absolute inset-0 hex-nav-clip" style={{ background: 'rgba(34, 211, 238, 0.08)', border: 'none' }} />
             )}
             <span className={cn("relative z-10", active && "animate-pulse")}>{icon}</span>
             <span className="relative z-10 tracking-[0.1em]">{label}</span>
         </button>
     )
 }
+

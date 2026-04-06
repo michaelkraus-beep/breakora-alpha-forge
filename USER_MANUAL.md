@@ -1,111 +1,112 @@
 # Breakora User Manual: Complete Component Guide
 
-Welcome to the Breakora Trading Station. The dashboard is powered by a dynamic window-management system (`flexlayout-react`) allowing you to freely drag, drop, minimize, and tab any of the components listed below to create your ultimate trading workspace.
+Welcome to the Breakora Trading Station. The platform follows the **Beehive Design System** — a unified hexagonal aesthetic with clip-path shapes, honeycomb SVG backgrounds, and a cyan/purple glow palette on a dark zinc-950 base.
 
 ---
 
-## 1. Market Scanner
-**Description:** A high-performance, real-time asset screener visualizing hundreds of cryptocurrency pairs simultaneously in a futuristic honeycomb-grid layout. 
-**Usage:**
-- **Filtering:** Click the "FILTERS" button to open the categorized hexagonal filter chips (Core, Technical, Order Flow, Volatility).
-- **Sorting:** Use the top bar dropdown to sort the grid by Score, RVOL, Price Change, 24h Vol, Market Cap, RSI, or ATR%.
-- **Preview:** Hover your mouse over any glowing hex tile for 400ms to preview the asset's 60-minute historical candlestick data behind the grid.
-- **Selection:** Click a hex tile to instantly spawn a new Candlestick Chart tab for that asset in your main workspace.
-**Settings:**
-- Active Filters Counter and "RESET HIVE" global reset button.
+## DASHBOARD: Live Workspace
+The dashboard is powered by a dynamic window-management system (`flexlayout-react`) allowing you to freely drag, drop, minimize, and tab any of the components listed below.
 
----
+### 1. Advanced Candlestick & Footprint Chart
+**Description:** The core charting engine blending traditional OHLC data with deep volumetric footprint data.
+- **Footprint Mode:** Toggle between `Overlay` and `Side-by-Side` to visualize buy/sell delta at every price level.
+- **ML Integration:** Automated Support/Resistance detection and ML-driven zone identification.
+- **Volume Profile:** Real-time horizontal volume data (VPVR) with configurable resolution bins.
 
-## 2. Advanced Candlestick & Footprint Chart
-**Description:** The core charting engine. It seamlessly blends traditional candlestick OHLC data with deep volumetric footprint data directly onto the price scale.
-**Usage:**
-- **Zoom & Pan:** Use the mouse wheel to scroll history. Pinch-zoom or hold `Ctrl`+wheel to zoom vertically/horizontally. Click and drag the price axis to pan vertically.
-- **Drawing Tools (Left Toolbar):** Select tools like Measurement Ruler, Trend Lines, or custom Horizontal Volume Bars.
-- **Quick Actions (Top Right):** Toggle footprint mode (Overlay/Side), Footprint info popups, ML Zone info, and lock zoom.
-**Settings (Gear Icon on Chart):**
-- **Analysis Period:** Define lookback bounds (e.g., last 233 candles, or Since US_OPEN).
-- **Absorption & Imbalance Detection:** Toggle structural market detections. Configurable volume multipliers and sizes.
-- **Persistent ML Zones:** Toggle automated Support/Resistance detection (`Auto-Retrain` features and ML Threshold bounds).
-- **Visible Range Volume Profile:** Paints real-time horizontal volume data on the right edge. Includes a dedicated `Resolution (Bins)` slider (10-300) to adjust profile granularity.
-- **Footprint Aggregation:** Controls for chart rendering density.
-
----
-
-## 3. Tape & Order Flow Tools (FootTape / NuTape)
+### 2. Tape & Order Flow (FootTape / NuTape)
 **Description:** High-speed visualizations of real-time executed trades.
-**Usage:**
-- Watches the pure, unfiltered WebSocket stream for the selected symbol.
-- Groups rapid successive orders by the same market actor to reveal true execution size (Iceberg detection approximations).
-- Visually distinguishes aggressive market buying (green) from aggressive market selling (red) using intensity grading.
-- Usually docked on the right-hand panel of the workspace.
+- **NuTape Logic:** Automatically groups rapid successive orders from the same market actor to reveal true institutional execution size.
+- **Aggression Grading:** Distinguishes aggressive market buying (green) from selling (red) using intensity grading.
 
----
-
-## 4. Order Book View (DOM)
+### 3. Order Book View (DOM)
 **Description:** Depth of Market (DOM) rendering the limit order book context.
-**Usage:**
-- Shows resting liquidity above and below the current price. 
-- Allows the user to spot "walls" of resting supply or demand. Used in conjunction with the Tape to see where aggressive market orders hit passive limit walls.
+- **Liquidity Walls:** Highlights large resting limit orders above and below the current price. 
+
+### 4. Adaptive Phase Squeezer
+**Description:** An ML-augmented oscillator designed to detect explosive momentum phases (squeezes) before they resolve.
+- **Reading the Squeeze:** Look for zero-line compression (low volatility). Expansion and color shifts indicate the release phase.
+
+### 5. Volume Foot Oscillator
+**Description:** Analyzes net market delta and volume clusters.
+- **Settings:** Toggle between `Strongest Stack` and `Total Delta` modes.
+
+### 6. Dashboard Layout Engine
+**Description:** Manage your workspace with total flexibility.
+- **Tab Spawning:** Use the global `(+)` button in the header to add new modules.
+- **Window Snapping:** Drag tab headers to split the screen vertically or horizontally.
 
 ---
 
-## 5. Phase Squeezer Oscillator
-**Description:** An adaptive momentum and phase detection sub-chart attached to the bottom of the main candlestick chart.
-**Usage:**
-- Uses a proprietary algorithm to detect compression (price squeezing) and expansion (breakout) cycles.
-- **Visuals:** Shows a histogram with color-coded momentum bars (e.g., Red for selling pressure, Cyan for buying pressure) alongside a signal line to indicate phase shifts.
+## SCANNER: Market Discovery
+**Description:** A futuristic honeycomb-grid visualizing hundreds of cryptocurrency pairs simultaneously.
+- **Honeygrid Logic:** Each hex tile glows based on a composite "Market Score" (RVOL + Momentum + Order Flow).
+- **Categorized Filters:** Hex-styled chips for `Core`, `Technical`, `Order Flow`, and `Volatility`.
+- **60m Previews:** Hover over any tile for 400ms to see a historical candlestick preview overlay.
 
 ---
 
-## 6. Adaptive Phase Squeezer
-
-The Squeezer is an advanced, machine-learning-augmented oscillator designed to detect explosive momentum phases (squeezes) before they resolve.
-
-*   **Machine Learning Integration**: The engine trains on historical data to classify 'bull successes', 'bear successes', and 'failures' based on pre-breakout feature patterns.
-*   **Reading the Oscillator**: Look for periods where the oscillator compresses near the zero line, indicating dropping volatility (the squeeze). A color change and expansion indicate the release phase.
-
-<br>---
-
-## 7. AI-Powered Quant Backtester
-
-The Backtester is an institutional-grade simulation environment accessible via the main navigation bar. It is designed to rigorously test trading strategies against historical data while strictly enforcing realistic market constraints.
-
-### Core Philosophy: Realistic Execution
-The engine explicitly models factors that basic backtesters ignore, preventing "curve-fit" illusions:
-*   **Dynamic Slippage**: Fills are never guaranteed at the mid-price. Slippage is modeled dynamically based on the size of your order relative to the historical volume of the candle and current volatility (ATR).
-*   **Fees & Funding**: All trades incur exact maker/taker fees (e.g., 0.1% Spot, 0.02/0.04% Perps). If backtesting perpetuals, the system exactly simulates 8-hour funding rate payments, which can drastically alter long-term PnL.
-*   **Liquidity Filters**: The engine will reject or heavily penalize trades where the intended position size exceeds a safe threshold (e.g., >5%) of the candle's historical volume.
-
-### Workspace Panels
-The dedicated Backtester workspace is divided into several panels:
-*   **Configuration Panel**: Select your asset, timeframe, and configure the parameters of predefined strategies (e.g., SMA Crossover, RSI Mean Reversion). Set your initial capital, position sizing rules, and fee overlays.
-*   **Results Dashboard**: Visualizes your Equity Curve and Drawdown over time, accompanied by a comprehensive grid of performance metrics (Sharpe Ratio, Max Drawdown, Profit Factor, Win Rate).
-*   **Trade Log**: A detailed, chronological ledger of every simulated entry and exit, including the exact fees, slippage costs, and funding rate adjustments applied to that specific trade.
-*   **Validation Panel**: Crucial for preventing overfitting. Enforces In-Sample / Out-of-Sample (IS/OOS) date splits and supports Walk-Forward analysis, ensuring your strategy works on unseen data, not just the data it was optimized for.
-
----
-
-## 8. Volume Foot Oscillator
-**Description:** A secondary sub-chart analyzing net market delta and volume clusters.
-**Usage:**
-- Plots the relative difference between Buying Volume and Selling Volume within the footprint of each candle.
-- **Settings:** Can be configured to show the "Strongest Stack" or the absolute "Total Delta". Includes a normalizer mode to cap bar heights for easier relative visual comparison.
+## BACKTESTER: Validation Engine
+**Description:** Institutional-grade simulation environment.
+- **GT-Score Dashboard:** Every backtest displays the SIB's primary composite fitness metric `GT = (μ·ln(z)·R²)/σ_d`, measuring return quality, statistical significance, equity consistency, and downside risk in one number.
+- **Square Root Impact Law:** Slippage uses `Impact = σ·π·√(Q/V)` — the institutional standard (Almgren/Bouchaud) modeling concave market impact based on volatility (σ), order footprint (Q/V), and a permanent impact coefficient (π=0.1).
+- **14-Period True Range ATR:** Volatility is a proper rolling average of True Range (accounting for gap risk), not a single-bar approximation.
+- **Liquidity Thresholds:** Penalizes trades that consume >5% of historical candle volume.
+- **CVaR Circuit Breaker:** Monitors tail risk in real-time. If the Conditional Value-at-Risk (99% confidence) exceeds 15% of equity, the engine force-liquidates all positions and halts trading for a cooldown period. Circuit breaker events appear as red markers in the Execution Warnings.
+- **Monte Carlo Analysis:** After a backtest completes, run 1000-iteration trade reshuffling or bootstrap resampling to test if your strategy's equity curve is sequence-dependent. Produces a Probability Cone (5th–95th percentile bands) and reports ruin probability and sequence risk score.
+- **Fractional-Kelly Sizing:** Enable Kelly mode to let the engine dynamically scale position sizes based on the strategy's running win rate and payoff ratio. Uses Half-Kelly by default (conservative). The Leverage Stress-Tester shows how your edge degrades as leverage increases.
+- **Triple Barrier Exits:** Breakora implements a robust exit framework by default:
+  - **Take-Profit (3x ATR):** Dynamic profit capture scaled to current market volatility.
+  - **Stop-Loss (1.5x ATR):** Immediate risk containment.
+  - **Time Barrier:** Force-exit after 50 bars to prevent capital lock-up.
+  - Barriers update every bar using **current** ATR — acts as a trailing stop that adapts to volatility changes.
+- **Meta-Labeling Probability Layer:** Rather than executing every signal blindly, the engine optionally trains a secondary logistic classifier on your strategy's past trades.
+  - The model uses your trading history (win streaks, rolling ATR, drawdowns) to predict the probability that the next signal will be profitable.
+  - Position size is linearly scaled via a sigmoid curve based on confidence: `size = base_size * P(succcess)`.
+  - Signals with `< 30%` confidence are ignored entirely.
+- **Signal Quality Index:** Every backtest computes a Spearman Rank IC measuring signal predictive power. Quality is classified as `strong` (IC>0.10), `meaningful` (>0.05), `weak` (>0.02), or `noise`. A rolling IC decay monitor flags if your signal is degrading over time.
+- **Three-File Sandbox (AlphaForge):** The GP evolution engine operates in a Git-versioned sandbox:
+  - `program.md` — Locked optimization objective (metrics, constraints, asset class). Cannot be modified at runtime.
+  - `train.py` — The GP writes generated strategy code here. Each generation produces a new version.
+  - `prepare.py` — Immutable evaluator scoring strategies against GT-Score and constraint gates.
+  - Every improvement is Git-committed with the score; failures are hard-reset. Full lineage via SHA history.
+- **Walk-Forward Analysis:** Uses sequential rolling Train/Test windows to discover if strategy parameters are mathematically fragile or possess true predictive edge.
+  - **WFE Diagnostic:** Each fold computes Walk-Forward Efficiency (OOS vs IS annualized return). The system auto-classifies your strategy as `Robust` (green), `Regime Shift` (amber), or `Flawed / Overfitting` (red).
+  - **KS Drift Test:** Kolmogorov-Smirnov test per fold flags if in-sample and out-of-sample return distributions have statistically diverged (p < 0.05).
 
 ---
 
-## 9. Hive-Tech Wiki System
-**Description:** The centralized contextual help platform.
-**Usage:**
-- **Navigation:** Click the `(?)` contextual help buttons scattered throughout the app (e.g., on the title bar of the Market Scanner). This summons the Wiki Tab directly to your screen.
-- **HexWikiNav:** Use the hexagonal side-navigation panel within the Wiki tab to click through various architectural articles and component guides. Matches the platform's glassmorphic, dark aesthetic.
-- **Singleton Rule:** Only one Wiki can be open at a time; clicking help anywhere always brings the active Wiki into focus.
+## ALPHA FORGE: Autonomous GP
+### Alpha Forge (Discovery Hub)
+The Alpha Forge is an autonomous Genetic Programming (GP) environment that "evolves" trading strategies over thousands of generations. Unlike standard backtesting, where you provide the rules, the Forge *discovers* the rules that survive your specified physics.
+
+- **Configuration**: Set the Symbol, Timeframe, and Market Rules (Maker/Taker fees, Slippage).
+- **The Informer (Directive)**: A real-time plain-English summary of your chosen "physics" to ensure transparency.
+- **IS/OOS Validation**: You can specify an In-Sample (IS) ratio. The engine evolves strategies on the IS data and automatically validates them on the Out-of-Sample (OOS) data to prevent curve-fitting.
+- **Evolution Console**: Once triggered, you are automatically moved to the console to watch real-time fitness progression.
+- **Error Awareness**: If a run fails (e.g., missing data), a prominent red "ENGINE FAILURE" banner will explain the cause.
+- **Evolutionary Loop:**
+    1. **Rule-Based Configuration:** Set the "Basic Rules" (Symbol, Timeframe, Fees, Slippage, OOS Ratio) before evolution begins.
+    2. **The Informer (Directive):** A plain-English summary of the selected settings (e.g., *"Evolving BTC/15m with 0.1% fees and 70% In-Sample data"*).
+    3. **Fitness Competition:** Every strategy is backtested using these "Realistic Physics". Top survivors reach the leaderboard.
+    4. **Selection & mutation:** Top survivors are crossed and mutated to form the next generation.
+
+#### Technical Parameters:
+- **GT-Score formula:** `GT = (μ · ln(z) · R²) / σ_d` — a composite fitness function embedding anti-overfitting directly into the search phase. Rewards mean return (μ), statistical significance (ln(z)), equity consistency (R²), and penalizes downside deviation (σ_d). Tree bloat is controlled via parsimony pressure.
+- **GP Primitives:** Math operators (`add`, `sub`, `mul`, `div`, `where`, `cross`) and Data handles (`close`, `rsi`, `macd`, `vol`).
+- **Hall of Fame:** The top 10 unique "Species" are permanently archived for deployment.
+
+#### Interaction & Configuration:
+- **Configuration Tab:** Your control center for setting physical constraints (Fees, Slippage) and population dynamics.
+- **AI Strategy Designer (Optional):** Describe your "Market Edge" in words to optionally seed the initial population with specific logic.
+- **Leaderboard:** Track top-ranked surviving genomes in real-time.
+- **Evolution Console:** Monitor generation logs and fitness curves (Best/Avg/Worst).
+- **Genome Inspector:** Dive into the forensics of a specific strategy's DNA and performance.
 
 ---
 
-## 10. Dashboard Layout Engine
-**Description:** The structural backbone of the UI.
-**Usage:**
-- **Tab Spawning:** Use the global `(+)` button in the top left header to manually add new charts, tapes, or scanners to the view.
-- **Window Management:** Click and drag the tab headers (e.g., "BTCUSDT Chart") to tear them off and drop them onto edges or over other windows to split the screen vertically or horizontally.
+## HIVE-TECH WIKI: Infrastructure
+- **Contextual Help:** Click the `(?)` buttons throughout the app to jump directly to the relevant Wiki article.
+- **Singleton Pattern:** The Wiki behaves as a singleton workspace to ensure your help context is never fragmented.
+- **Beehive Design System:** All interactive elements (`hex-button`, `hex-nav-clip`) follow the unified visual tokens defined in the master `index.css`.
 
-***Note:** This document acts as the definitive user manual for Breakora. All components are deeply integrated and synchronized via global state managers, ensuring that a symbol switch on a chart immediately routes WebSocket data dynamically without manual reloading.*
+***Note:** This document is the definitive source of truth for the Breakora platform.*

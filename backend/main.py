@@ -63,9 +63,12 @@ engine_instance = MarketEngine([], market_type='spot', ws_manager=manager)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from backtester.evolution.scheduler import start_scheduler, stop_scheduler
+    
     # Load previously monitored symbols from DB
     from models import MonitoredSymbol
     from backtester.models import BacktestRun, BacktestTrade  # Ensure tables exist
+    from backtester.evolution.models import StrategyGenome, EvolutionRun, GenerationLog, StrategyTrialLog
     
     async with AsyncSessionLocal() as session:
         stmt = select(MonitoredSymbol).where(MonitoredSymbol.active == True)
@@ -84,15 +87,22 @@ async def lifespan(app: FastAPI):
     initial_pairs = [(sym, 'spot') for sym in initial_symbols]
     backfill_task = asyncio.create_task(run_backfill(initial_pairs))
 
+    # Start the autonomous evolution scheduler
+    start_scheduler()
+
     yield
 
     stream_task.cancel()
     backfill_task.cancel()
+    stop_scheduler()
 
 app.router.lifespan_context = lifespan
 
 from backtester.router import router as backtester_router
 app.include_router(backtester_router)
+
+from backtester.evolution.router import router as evolution_router
+app.include_router(evolution_router, prefix="/api/evolution")
 
 # ---------------------------------------------------------------------------
 # DB imports

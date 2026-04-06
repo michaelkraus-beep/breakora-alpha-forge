@@ -18,6 +18,7 @@ class BacktestRequest(BaseModel):
     # Validation
     is_oos_ratio: float = Field(default=0.7, ge=0.5, le=0.95)
     walk_forward_windows: int = Field(default=0, ge=0, le=10)
+    meta_label_enabled: bool = Field(default=False, description="Enable secondary probability layer")
 
 class BacktestResponse(BaseModel):
     run_id: str
@@ -29,3 +30,19 @@ class StrategySchemaResponse(BaseModel):
     name: str
     params: list[dict]
     defaults: dict
+
+class WalkForwardRequest(BaseModel):
+    symbol: str = Field(..., description="Trading pair, e.g. 'btcusdt'")
+    timeframe: str = Field(default="1m", description="Candle interval")
+    strategy_name: str = Field(..., description="Strategy identifier")
+    start_date: str = Field(..., description="ISO date YYYY-MM-DD")
+    end_date: str = Field(..., description="ISO date YYYY-MM-DD")
+    market_type: str = Field(default="spot", pattern="^(spot|perp)$")
+    train_months: int = Field(default=12, ge=1, le=60)
+    test_months: int = Field(default=3, ge=1, le=24)
+    n_trials: int = Field(default=30, ge=5, le=1000)
+    initial_capital: float = Field(default=10000.0, gt=0)
+    position_size_pct: float = Field(default=0.1, gt=0, le=1.0)
+    maker_fee: Optional[float] = 0.001
+    taker_fee: Optional[float] = 0.001
+    slippage_bps: Optional[float] = 1.0

@@ -64,11 +64,7 @@ export function WikiTab({ initialSlug }: WikiTabProps) {
     <div className="flex h-full w-full overflow-hidden bg-zinc-950 font-sans text-zinc-300">
       <HexWikiNav articles={articles} activeSlug={activeSlug} onSelect={setActiveSlug} />
       
-      <div className="flex-1 overflow-y-auto no-scrollbar p-8 relative">
-        <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='56' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")`,
-            backgroundSize: '56px 100px'
-        }} />
+      <div className="flex-1 overflow-y-auto no-scrollbar p-8 relative honeycomb-bg">
         
         {loading ? (
           <div className="flex h-full items-center justify-center">

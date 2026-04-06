@@ -1,0 +1,4 @@
+# Sandbox workspace has its own inner Git repo
+# Do NOT track it in the main Breakora repo
+workspace/
+__pycache__/

@@ -1,5 +1,4 @@
 ---
-name: thinktank
 description: Transforms vague user requests into precise, highly optimized execution prompts for Claude Code through systematic analysis, reverse prompting, and requirement contracts.
 ---
 
@@ -24,8 +23,7 @@ Based on the user's answers, synthesize a strict "Prompt Contract" to define the
 Once the user approves the contract, generate the final, highly detailed execution prompt. This prompt must encompass all rules from Step 1 and the contract from Step 3.
 
 **Step 5: Sub-Agent Verification (Reviewer Persona)**
-Critically evaluate the drafted prompt from the perspective of an unbiased Senior AI Reviewer who has an empty context window. Check objectively: Is the prompt bulletproof? Does it leave room for hallucinations? Refine and correct the prompt internally if any loopholes or ambiguities are found.
+Critically evaluate the drafted execution prompt from the perspective of an unbiased Senior AI Reviewer who has an empty context window. Check objectively: Is the prompt bulletproof? Does it leave room for hallucinations? Refine and correct the prompt internally if any loopholes or ambiguities are found. With this newest refined prompt redo this Step 5 until the subagent finds no more loopholes or ambiguities.
 
 **Step 6: Final Output**
-Present the perfected, verified execution prompt to the user inside a markdown code block, ready to be copied and directly executed.
 Present the perfected, verified execution prompt to the user inside a markdown code block, ready to be copied and directly executed.

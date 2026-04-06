@@ -87,7 +87,7 @@ export function OrderBookView({ symbol, marketType, tickSize }: OrderBookViewPro
   };
 
   return (
-    <div className="flex flex-col h-full bg-zinc-950 font-mono text-[10px] overflow-hidden">
+    <div className="flex flex-col h-full bg-zinc-950 font-mono text-[10px] overflow-hidden honeycomb-bg">
       <div className="flex-1 overflow-hidden flex flex-col-reverse">
         {orderBook.asks.slice(0, 20).reverse().map((ask, i) => (
             <div key={i} className="flex relative items-center h-4 hover:bg-zinc-900/50">
@@ -101,7 +101,7 @@ export function OrderBookView({ symbol, marketType, tickSize }: OrderBookViewPro
         ))}
       </div>
 
-      <div className="py-0.5 bg-zinc-900 text-center text-zinc-500 border-y border-zinc-800 my-0.5 text-[9px]">
+      <div className="py-0.5 text-center text-zinc-500 border-y border-zinc-800/50 my-0.5 text-[9px] tabular-nums" style={{ background: 'rgba(24, 24, 27, 0.4)' }}>
           {orderBook.asks.length > 0 && orderBook.bids.length > 0 && (
               <span>Spread: {formatPrice(orderBook.asks[0].price - orderBook.bids[0].price)}</span>
           )}
